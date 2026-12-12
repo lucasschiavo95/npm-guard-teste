@@ -4,6 +4,7 @@
   "private": true,
   "description": "Projeto de teste da Action do npm-guard",
   "dependencies": {
+    "esbuild": "^0.25.10",
     "ms": "2.1.3"
   }
 }
