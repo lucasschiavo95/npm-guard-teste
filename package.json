@@ -1,0 +1,9 @@
+{
+  "name": "npm-guard-teste",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projeto de teste da Action do npm-guard",
+  "dependencies": {
+    "ms": "2.1.3"
+  }
+}

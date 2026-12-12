@@ -1,0 +1,29 @@
+name: npm-guard
+
+on:
+  pull_request:
+    paths:
+      - package-lock.json
+      - pnpm-lock.yaml
+      - yarn.lock
+      - bun.lock
+
+permissions:
+  contents: read
+  pull-requests: write # para comentar no PR
+  security-events: write # para enviar o SARIF à aba Security
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: lucasschiavo95/npm-guard@v0.5.16
+        with:
+          fail-on: alto
+          lang: pt
+          sarif: npm-guard.sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always() && hashFiles('npm-guard.sarif') != ''
+        with:
+          sarif_file: npm-guard.sarif
