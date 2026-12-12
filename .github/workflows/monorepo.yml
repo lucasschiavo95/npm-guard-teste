@@ -1,0 +1,33 @@
+name: npm-guard (monorepo)
+
+on:
+  pull_request:
+    paths:
+      - apps/*/pnpm-lock.yaml
+      - apps/*/yarn.lock
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lockfile: [apps/web/pnpm-lock.yaml, apps/api/yarn.lock]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: lucasschiavo95/npm-guard@v0.5.17
+        with:
+          lockfile: ${{ matrix.lockfile }}
+          fail-on: alto
+          lang: pt
+          sarif: npm-guard.sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always() && hashFiles('npm-guard.sarif') != ''
+        with:
+          sarif_file: npm-guard.sarif
+          category: ${{ matrix.lockfile }}
