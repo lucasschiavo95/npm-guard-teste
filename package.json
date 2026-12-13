@@ -4,6 +4,7 @@
   "private": true,
   "description": "Projeto de teste da Action do npm-guard",
   "dependencies": {
+    "gatsby": "^5.16.1",
     "ms": "2.1.3",
     "picocolors": "1.0.0"
   }
